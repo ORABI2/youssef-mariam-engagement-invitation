@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youssef &amp; Mariam — We're Getting Engaged</title>
+<meta name="description" content="Youssef &amp; Mariam are getting engaged — 24 July 2026. Join us to celebrate!">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Dr+Sugiyama&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+
+<style>
+  @font-face {
+    font-family: 'Art Nuvo Letterpress';
+    src: url("art-nuvo.woff2") format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #EFE7CE; }
+  a { color: #5E7245; }
+  a:hover { color: #E88FB2; }
+
+  @keyframes twinkle { 0%, 100% { opacity: .3; transform: scale(.75) rotate(0deg); } 50% { opacity: 1; transform: scale(1.1) rotate(12deg); } }
+  @keyframes bobL { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(3px, -6px); } }
+  @keyframes flutter { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-12deg); } }
+  @keyframes heartPulse { 0%, 100% { transform: scale(1); opacity: .95; } 50% { transform: scale(1.22); opacity: 1; } }
+  @keyframes heartFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @keyframes notePulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(232, 143, 178, .45); } 50% { box-shadow: 0 0 0 9px rgba(232, 143, 178, 0); } }
+
+  .page {
+    min-height: 100vh; background: #EFE7CE; display: flex; flex-direction: column;
+    align-items: center; gap: clamp(24px, 4vw, 44px);
+    padding: clamp(20px, 4vw, 56px) clamp(12px, 3vw, 24px);
+    font-family: 'Playfair Display', serif;
+  }
+  .card {
+    position: relative; width: min(680px, 100%); background: #FCF6E3; border-radius: 6px;
+    border: 1px solid transparent;
+    /* border-image-repeat: round — tiles the frame artwork at its native size instead of
+       stretching it, so the corners/edges stay crisp no matter how tall the card gets. */
+    border-image: url("border.png") 400 340 fill / clamp(110px, 22vw, 190px) clamp(95px, 19vw, 162px) round;
+    box-shadow: 0 10px 40px rgba(94, 114, 69, .14), 0 2px 8px rgba(94, 114, 69, .08);
+    /* overflow left as visible on purpose — the "d" in Engaged (Great Vibes script font)
+       has a tall flourish that overflow:hidden was cutting into. Border-radius is subtle
+       enough (6px) that nothing looks wrong without clipping. */
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: clamp(48px, 9vw, 76px) clamp(30px, 7vw, 66px) clamp(40px, 7vw, 64px);
+  }
+  .section { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; }
+  .section-1 { padding-bottom: clamp(22px, 4.5vw, 34px); }
+  .section-2 { padding-top: clamp(22px, 4.5vw, 34px); }
+  .sparkles { position: absolute; inset: 0; pointer-events: none; }
+  .sparkle { position: absolute; overflow: visible; }
+  .music-btn {
+    position: fixed; top: 16px; right: 16px; z-index: 50; width: 48px; height: 48px;
+    border-radius: 50%; background: #FCF6E3; border: 1.5px solid #5E7245; color: #5E7245;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: 0 2px 10px rgba(94,114,69,.18); transition: border-color .2s, color .2s;
+  }
+  .music-btn:hover { border-color: #E88FB2; color: #E88FB2; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Music toggle -->
+  <button id="musicBtn" type="button" class="music-btn" aria-label="Toggle background music" onclick="toggleMusic()">
+    <svg viewBox="0 0 24 24" width="20" height="20" style="overflow: visible; display: block;">
+      <path d="M9 18 V6 L19 4 V16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      <circle cx="6.8" cy="18" r="2.6" fill="currentColor"></circle>
+      <circle cx="16.8" cy="16" r="2.6" fill="currentColor"></circle>
+      <line id="muteLine" x1="2" y1="22" x2="22" y2="2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></line>
+    </svg>
+  </button>
+
+  <!-- ============ CARD — one continuous card ============ -->
+  <div class="card">
+  <div class="section section-1">
+    <div class="sparkles">
+      <!-- All sparkles kept in the headline band (top ~28%) so they never sit over the
+           rings, the names, or the date lower in this section. -->
+      <svg class="sparkle" viewBox="0 0 28 28" width="30" height="30" style="top: 4%; left: 10%; animation: twinkle 3.4s ease-in-out infinite;"><path d="M14 1 C15.4 10 17 11.6 26 14 C17 16.4 15.4 18 14 27 C12.6 18 11 16.4 2 14 C11 11.6 12.6 10 14 1 Z" fill="#4C6236"></path></svg>
+      <svg class="sparkle" viewBox="0 0 28 28" width="22" height="22" style="top: 3%; right: 14%; animation: twinkle 2.7s ease-in-out .6s infinite;"><path d="M14 1 C15.4 10 17 11.6 26 14 C17 16.4 15.4 18 14 27 C12.6 18 11 16.4 2 14 C11 11.6 12.6 10 14 1 Z" fill="#EFA6C2"></path></svg>
+      <svg class="sparkle" viewBox="0 0 28 28" width="26" height="26" style="top: 12%; right: 4%; animation: twinkle 3.9s ease-in-out 1.1s infinite;"><path d="M14 1 C15.4 10 17 11.6 26 14 C17 16.4 15.4 18 14 27 C12.6 18 11 16.4 2 14 C11 11.6 12.6 10 14 1 Z" fill="#4C6236"></path></svg>
+      <svg class="sparkle" viewBox="0 0 28 28" width="20" height="20" style="top: 9%; left: 4%; animation: twinkle 3.1s ease-in-out 1.6s infinite;"><path d="M14 1 C15.4 10 17 11.6 26 14 C17 16.4 15.4 18 14 27 C12.6 18 11 16.4 2 14 C11 11.6 12.6 10 14 1 Z" fill="#E88FB2"></path></svg>
+      <svg class="sparkle" viewBox="0 0 28 28" width="28" height="28" style="top: 19%; left: 16%; animation: twinkle 2.9s ease-in-out .3s infinite;"><path d="M14 1 C15.4 10 17 11.6 26 14 C17 16.4 15.4 18 14 27 C12.6 18 11 16.4 2 14 C11 11.6 12.6 10 14 1 Z" fill="#EFA6C2"></path></svg>
+      <svg class="sparkle" viewBox="0 0 28 28" width="24" height="24" style="top: 21%; right: 18%; animation: twinkle 3.6s ease-in-out 2s infinite;"><path d="M14 1 C15.4 10 17 11.6 26 14 C17 16.4 15.4 18 14 27 C12.6 18 11 16.4 2 14 C11 11.6 12.6 10 14 1 Z" fill="#4C6236"></path></svg>
+      <svg class="sparkle" viewBox="0 0 28 28" width="18" height="18" style="top: 26%; left: 6%; animation: twinkle 2.5s ease-in-out .9s infinite;"><path d="M14 1 C15.4 10 17 11.6 26 14 C17 16.4 15.4 18 14 27 C12.6 18 11 16.4 2 14 C11 11.6 12.6 10 14 1 Z" fill="#E88FB2"></path></svg>
+    </div>
+
+    <div style="font-family: 'Dr Sugiyama', cursive; font-size: clamp(30px, 7vw, 46px); line-height: 1.1; color: #5E7245; position: relative;">We're getting</div>
+    <div style="font-family: 'Great Vibes', cursive; font-size: clamp(60px, 13.5vw, 100px); line-height: 1.4; color: #4C6236; margin: clamp(6px, 1.5vw, 12px) 0 clamp(6px, 1.5vw, 12px); padding: 0 0.08em; position: relative;">Engaged</div>
+
+    <!-- 3D rings -->
+    <div style="position: relative; width: min(420px, 92%);">
+      <model-viewer src="rings.glb" alt="Interlocked gold and silver engagement rings" auto-rotate rotation-per-second="11deg" camera-controls disable-zoom interaction-prompt="none" autoplay shadow-intensity="0.65" shadow-softness="1" exposure="1.1" camera-orbit="0deg 72deg 105%" style="width: 100%; height: clamp(200px, 44vw, 270px); background: transparent; --poster-color: transparent; --progress-bar-color: transparent; --progress-bar-height: 0px;"></model-viewer>
+      <div style="font-family: 'Playfair Display', serif; font-variant: small-caps; font-size: 11px; letter-spacing: .28em; color: rgba(94, 114, 69, .5); margin-top: -6px;">drag to spin</div>
+    </div>
+
+    <div style="font-family: 'Dr Sugiyama', cursive; font-size: clamp(44px, 10.5vw, 74px); line-height: 1.2; color: #5E7245; margin-top: clamp(10px, 2vw, 18px); position: relative; display: flex; align-items: baseline; justify-content: center; gap: clamp(10px, 2.5vw, 22px); flex-wrap: wrap;">
+      <span>Youssef</span>
+      <span style="font-family: 'Great Vibes', cursive; font-size: .62em; color: #E88FB2;">&amp;</span>
+      <span>Mariam</span>
+    </div>
+
+    <div style="font-family: 'Playfair Display', serif; font-variant: small-caps; font-size: clamp(16px, 3.4vw, 22px); letter-spacing: .38em; color: #5E7245; margin-top: clamp(14px, 3vw, 22px); position: relative;">24 . 7 . 2026</div>
+  </div>
+
+  <!-- ============ Celebrate with us ============ -->
+  <div class="section section-2">
+    <div class="sparkles">
+      <svg class="sparkle" viewBox="0 0 28 28" width="24" height="24" style="top: 13%; left: 10%; animation: twinkle 3.2s ease-in-out .4s infinite;"><path d="M14 1 C15.4 10 17 11.6 26 14 C17 16.4 15.4 18 14 27 C12.6 18 11 16.4 2 14 C11 11.6 12.6 10 14 1 Z" fill="#EFA6C2"></path></svg>
+      <svg class="sparkle" viewBox="0 0 28 28" width="28" height="28" style="top: 19%; right: 11%; animation: twinkle 2.8s ease-in-out 1.2s infinite;"><path d="M14 1 C15.4 10 17 11.6 26 14 C17 16.4 15.4 18 14 27 C12.6 18 11 16.4 2 14 C11 11.6 12.6 10 14 1 Z" fill="#4C6236"></path></svg>
+      <svg class="sparkle" viewBox="0 0 28 28" width="20" height="20" style="top: 47%; left: 6%; animation: twinkle 3.7s ease-in-out .8s infinite;"><path d="M14 1 C15.4 10 17 11.6 26 14 C17 16.4 15.4 18 14 27 C12.6 18 11 16.4 2 14 C11 11.6 12.6 10 14 1 Z" fill="#4C6236"></path></svg>
+      <svg class="sparkle" viewBox="0 0 28 28" width="23" height="23" style="top: 52%; right: 7%; animation: twinkle 2.6s ease-in-out 1.7s infinite;"><path d="M14 1 C15.4 10 17 11.6 26 14 C17 16.4 15.4 18 14 27 C12.6 18 11 16.4 2 14 C11 11.6 12.6 10 14 1 Z" fill="#E88FB2"></path></svg>
+      <svg class="sparkle" viewBox="0 0 28 28" width="19" height="19" style="bottom: 15%; left: 14%; animation: twinkle 3.4s ease-in-out 2.1s infinite;"><path d="M14 1 C15.4 10 17 11.6 26 14 C17 16.4 15.4 18 14 27 C12.6 18 11 16.4 2 14 C11 11.6 12.6 10 14 1 Z" fill="#EFA6C2"></path></svg>
+      <svg class="sparkle" viewBox="0 0 28 28" width="25" height="25" style="bottom: 22%; right: 13%; animation: twinkle 2.9s ease-in-out .1s infinite;"><path d="M14 1 C15.4 10 17 11.6 26 14 C17 16.4 15.4 18 14 27 C12.6 18 11 16.4 2 14 C11 11.6 12.6 10 14 1 Z" fill="#4C6236"></path></svg>
+    </div>
+
+    <div style="font-family: 'Art Nuvo Letterpress', 'Cinzel Decorative', serif; font-weight: 700; font-size: clamp(24px, 5vw, 36px); line-height: 1.25; color: #4C6236; position: relative;">Celebrate with us</div>
+    <div style="font-family: 'Art Nuvo Letterpress', 'Cinzel Decorative', serif; font-size: clamp(16px, 3.4vw, 22px); line-height: 1.65; color: #5E7245; margin-top: clamp(10px, 2vw, 16px); position: relative;">Mark your calendar.<br>We're waiting for you!</div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: clamp(18px, 4vw, 30px); position: relative; font-family: 'Art Nuvo Letterpress', 'Cinzel Decorative', serif; color: #5E7245;">
+      <div style="font-size: clamp(12px, 2.6vw, 16px); letter-spacing: .3em; text-transform: uppercase; color: #E88FB2;">Friday</div>
+      <div style="font-size: clamp(16px, 3.4vw, 22px); letter-spacing: .18em;">24 July 2026</div>
+      <div style="font-size: clamp(14px, 3vw, 19px); letter-spacing: .18em; color: #E88FB2;">8:11 pm</div>
+      <a href="https://www.google.com/maps/place/4+Emad+El-Deen+Kamel,+Al+Manteqah+Al+Oula,+Nasr+City,+Cairo+Governorate+4450226/@30.0668813,31.3357649,1312m/data=!3m2!1e3!4b1!4m6!3m5!1s0x14583e6b75a8654d:0x4204891e47f97df1!8m2!3d30.0668813!4d31.3357649!16s%2Fg%2F11q2n90mj1?entry=ttu" target="_blank" rel="noopener" style="font-family: 'Tangerine', 'Great Vibes', cursive; font-weight: 700; font-size: clamp(30px, 6.5vw, 44px); line-height: 1.1; color: #5E7245; text-decoration: underline; text-decoration-style: solid; text-decoration-color: #5E7245; text-decoration-thickness: 1.5px; text-underline-offset: 6px;">Location</a>
+    </div>
+
+    <!-- Love birds -->
+    <svg viewBox="0 0 400 200" style="width: min(380px, 88%); height: auto; margin-top: clamp(16px, 4vw, 28px); overflow: visible; position: relative;" aria-label="Two doves kissing with a heart between them">
+      <g style="animation: heartFloat 3.4s ease-in-out infinite;">
+        <path d="M200 52 C195 42 182 42 182 53 C182 63 192 69 200 76 C208 69 218 63 218 53 C218 42 205 42 200 52 Z" fill="#E88FB2" style="animation: heartPulse 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center;"></path>
+      </g>
+      <g style="animation: bobL 3s ease-in-out infinite;">
+        <g style="animation: flutter 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 85% 90%;">
+          <path d="M118 82 C104 42 74 26 50 32 C76 40 90 52 96 66 C80 58 62 58 50 68 C74 68 94 78 106 88 Z" fill="#FAD0E0"></path>
+          <path d="M108 72 C98 52 84 40 68 34 M100 78 C92 62 80 54 66 50" fill="none" stroke="#F4A9C6" stroke-width="1.6" stroke-linecap="round"></path>
+        </g>
+        <path d="M176 84 C176 64 154 54 136 64 C118 74 104 94 84 104 L58 110 L74 118 L56 130 L88 122 C120 134 154 124 168 102 C174 94 176 90 176 84 Z" fill="#F4A9C6"></path>
+        <path d="M150 92 C140 100 126 106 112 108 M156 102 C146 110 132 114 120 115" fill="none" stroke="#EE96BA" stroke-width="1.4" stroke-linecap="round"></path>
+        <path d="M175 76 L192 83 L175 90 Z" fill="#E88FB2"></path>
+        <circle cx="161" cy="74" r="3.4" fill="#6D4352"></circle>
+        <circle cx="162.3" cy="72.7" r="1.2" fill="#FFFFFF"></circle>
+        <ellipse cx="166" cy="86" rx="5.5" ry="3.4" fill="#FBC7DA" opacity="0.9"></ellipse>
+      </g>
+      <g transform="translate(400 0) scale(-1 1)">
+        <g style="animation: bobL 3s ease-in-out 1.5s infinite;">
+          <g style="animation: flutter 2.2s ease-in-out 1.1s infinite; transform-box: fill-box; transform-origin: 85% 90%;">
+            <path d="M118 82 C104 42 74 26 50 32 C76 40 90 52 96 66 C80 58 62 58 50 68 C74 68 94 78 106 88 Z" fill="#FAD0E0"></path>
+            <path d="M108 72 C98 52 84 40 68 34 M100 78 C92 62 80 54 66 50" fill="none" stroke="#F4A9C6" stroke-width="1.6" stroke-linecap="round"></path>
+          </g>
+          <path d="M176 84 C176 64 154 54 136 64 C118 74 104 94 84 104 L58 110 L74 118 L56 130 L88 122 C120 134 154 124 168 102 C174 94 176 90 176 84 Z" fill="#F4A9C6"></path>
+          <path d="M150 92 C140 100 126 106 112 108 M156 102 C146 110 132 114 120 115" fill="none" stroke="#EE96BA" stroke-width="1.4" stroke-linecap="round"></path>
+          <path d="M175 76 L192 83 L175 90 Z" fill="#E88FB2"></path>
+          <circle cx="161" cy="74" r="3.4" fill="#6D4352"></circle>
+          <circle cx="162.3" cy="72.7" r="1.2" fill="#FFFFFF"></circle>
+          <ellipse cx="166" cy="86" rx="5.5" ry="3.4" fill="#FBC7DA" opacity="0.9"></ellipse>
+        </g>
+      </g>
+    </svg>
+  </div>
+  </div>
+
+  <div style="font-family: 'Playfair Display', serif; font-variant: small-caps; font-size: 12px; letter-spacing: .3em; color: rgba(76, 98, 54, .55); padding-bottom: 8px;">with love · youssef &amp; mariam</div>
+</div>
+
+<audio id="bgMusic" src="song.mp3" loop preload="none"></audio>
+
+<script>
+  // ---- Background music: plays the couple's chosen song. ----
+  // A plain <audio> element is the most reliable way to do this — it only needs
+  // .play()/.pause() on click (satisfies browser autoplay policies) and every
+  // browser supports it, unlike hand-built Web Audio synthesis.
+  const audio = document.getElementById('bgMusic');
+  let playing = false;
+
+  function toggleMusic() {
+    const btn = document.getElementById('musicBtn');
+    const line = document.getElementById('muteLine');
+    if (!playing) {
+      audio.play().then(() => {
+        playing = true;
+        btn.style.borderColor = '#E88FB2';
+        btn.style.color = '#E88FB2';
+        btn.style.animation = 'notePulse 1.8s ease-in-out infinite';
+        line.style.display = 'none';
+      }).catch(err => {
+        console.error('Could not play audio:', err);
+      });
+    } else {
+      audio.pause();
+      playing = false;
+      btn.style.borderColor = '#5E7245';
+      btn.style.color = '#5E7245';
+      btn.style.animation = 'none';
+      line.style.display = '';
+    }
+  }
+</script>
+</body>
+</html>
